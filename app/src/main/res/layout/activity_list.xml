@@ -19,6 +19,14 @@
         android:layout_weight="1" />
 
     <Button
+        android:id="@+id/btnTheme"
+        style="@style/PrimaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_s"
+        android:text="@string/theme_toggle" />
+
+    <Button
         android:id="@+id/btnRefresh"
         style="@style/PrimaryButton"
         android:layout_width="match_parent"

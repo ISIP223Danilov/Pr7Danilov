@@ -23,4 +23,5 @@
     <string name="strength_strong">Сильный</string>
     <string name="error_empty">Заполните все поля</string>
     <string name="no_app">Нет подходящего приложения</string>
+    <string name="theme_toggle">Переключить тему</string>
 </resources>

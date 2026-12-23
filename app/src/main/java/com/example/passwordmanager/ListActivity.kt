@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -44,6 +45,20 @@ class ListActivity : AppCompatActivity() {
         binding.btnRefresh.setOnClickListener {
             viewModel.refresh()
             Toast.makeText(this, R.string.refreshed, Toast.LENGTH_SHORT).show()
+        }
+
+        // Переключение темы — СИНХРОННО, через SharedPreferences + recreate()
+        binding.btnTheme.setOnClickListener {
+            val prefs = getSharedPreferences("theme_prefs", Context.MODE_PRIVATE)
+            val current = prefs.getBoolean("dark", false)
+            val newDark = !current
+            prefs.edit().putBoolean("dark", newDark).apply()
+
+            AppCompatDelegate.setDefaultNightMode(
+                if (newDark) AppCompatDelegate.MODE_NIGHT_YES
+                else AppCompatDelegate.MODE_NIGHT_NO
+            )
+            recreate()
         }
 
         binding.btnBack.setOnClickListener {

@@ -1,8 +1,10 @@
 package com.example.passwordmanager
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.widget.doAfterTextChanged
 import com.example.passwordmanager.databinding.ActivityPinBinding
 
@@ -11,7 +13,14 @@ class PinActivity : AppCompatActivity() {
     private lateinit var binding: ActivityPinBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val prefs = getSharedPreferences("theme_prefs", Context.MODE_PRIVATE)
+        val isDark = prefs.getBoolean("dark", false)
+        AppCompatDelegate.setDefaultNightMode(
+            if (isDark) AppCompatDelegate.MODE_NIGHT_YES
+            else AppCompatDelegate.MODE_NIGHT_NO
+        )
         super.onCreate(savedInstanceState)
+
         binding = ActivityPinBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
