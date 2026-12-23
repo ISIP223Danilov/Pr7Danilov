@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_m"
+    android:background="?attr/colorSurface">
+
+    <TextView
+        android:id="@+id/tvSite"
+        style="@style/FieldLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvLogin"
+        style="@style/FieldLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/tvPassword"
+        style="@style/FieldLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="@dimen/spacing_s">
+
+        <Button
+            android:id="@+id/btnCopy"
+            style="@style/PrimaryButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:padding="6dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:textSize="11sp"
+            android:maxLines="2"
+            android:gravity="center"
+            android:text="@string/copy" />
+
+        <Button
+            android:id="@+id/btnOpen"
+            style="@style/PrimaryButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:padding="6dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:textSize="11sp"
+            android:maxLines="2"
+            android:gravity="center"
+            android:text="@string/open_site" />
+
+        <Button
+            android:id="@+id/btnDelete"
+            style="@style/PrimaryButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/spacing_s"
+            android:padding="6dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
+            android:textSize="11sp"
+            android:maxLines="2"
+            android:gravity="center"
+            android:text="@string/delete" />
+    </LinearLayout>
+</LinearLayout>
